@@ -1,0 +1,413 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="Shortcut icon" href="https://gaweb.juneinter.com/getamped/main/favicon/getamped.ico" type="image/x-icon">
+    <link rel="icon" href="https://gaweb.juneinter.com/getamped/main/favicon/getamped.ico" type="image/x-icon">
+    <title>이벤트 교환 상점 & 교환 보상</title>
+    <style type="text/css">
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-width: 760px;
+            overflow-y: scroll;
+            -ms-overflow-style: none;
+            /* 인터넷 익스플로러 */
+            scrollbar-width: none;
+            /* 파이어폭스 */
+            caret-color: transparent;
+            /* 커서 깜박임 없애기 */
+        }
+
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            display: none;
+            /* 크롬, 사파리, 오페라, 엣지 */
+        }
+
+        /* 스크롤바 제거 */
+        h1,
+        h2,
+        p,
+        td,
+        tr,
+        th,
+        table {
+            margin: 0;
+            padding: 0
+        }
+
+        li {
+            list-style: none;
+        }
+
+        a,
+        img {
+            image-rendering: pixelated;
+            border: none;
+            text-decoration: none;
+        }
+
+        table {
+            border-spacing: 0;
+            border-collapse: collapse
+        }
+
+        .event_popup {
+            position: relative;
+            margin-bottom: 15px;
+            padding: 0 13px;
+            width: 720px;
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            line-height: 20px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .event_popup .header {
+            position: relative;
+            width: 700px;
+            height: auto;
+            padding-left: 20px;
+        }
+
+        .event_popup .header p.period {
+            text-align: center;
+            margin: 0rem 1rem 1.5rem 1rem;
+            font-size: 1.1rem;
+            border-top: solid 1px #e7e7e7;
+            border-bottom: solid 1px #e7e7e7;
+            color: #121212;
+            padding: 0.5rem;
+            background-color: #fafafb;
+        }
+
+        .event_popup .header h1 {
+            position: relative;
+            padding-top: 36px;
+            font-size: 26px;
+            font-weight: 700;
+            color: #333;
+            line-height: 50px;
+            margin-bottom: 10px;
+            text-align: center;
+            letter-spacing: -0.06em;
+        }
+
+        .event_popup .header h1>img {
+            margin-right: 10px;
+            margin-bottom: -7px;
+        }
+
+        .event_popup .item_more {
+            position: relative;
+            margin-bottom: 32px;
+            width: 720px;
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            line-height: 20px;
+            overflow: hidden;
+        }
+
+        .event_popup .item_more table {
+            width: 720px;
+            table-layout: fixed
+        }
+
+        .event_popup .item_more table th {
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            font-size: 14px;
+            color: #6b6f83;
+            line-height: 18px;
+        }
+
+        .event_popup .item_more table td {
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            font-size: 14px;
+            color: #545454;
+            line-height: 16px;
+            background: #fff;
+        }
+
+        .event_popup .item_more table td.bg-y {
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            font-size: 14px;
+            color: #545454;
+            line-height: 16px;
+            background: #fdffe0;
+        }
+
+        .event_popup .item_more table th .title {
+            display: inline-block;
+            font-size: 16px;
+        }
+
+        .event_popup .item_more table th {
+            padding: 11px 0;
+            border: 1px solid #969ca6;
+            background: #6e7d9c;
+            font-size: 14px;
+            color: #fff;
+            vertical-align: middle;
+        }
+
+        .event_popup .item_more table th span {
+            font-size: 15px;
+        }
+
+        .event_popup .item_more table td {
+            padding: 13px 9px 18px 9px;
+            border: 1px solid #d6d9df;
+            line-height: 15px;
+            color: #444;
+            font-size: 15px;
+        }
+
+        .event_popup .item_more table img {
+            padding-bottom: 2px;
+        }
+
+        .event_popup .item_more table br {
+            height: 2px;
+        }
+
+        .event_popup .item_more table tr>td>span.item-name {
+            height: 27px;
+            line-height: 24px;
+            display: block;
+            margin: auto auto;
+            padding: 3px 0 3px 0;
+        }
+
+        .event_popup .item_more table tr>td>span.item-name2 {
+            height: 32px;
+            line-height: 17px;
+            display: block;
+            margin: auto auto;
+            padding: 3px 0 3px 0;
+        }
+
+        .event_popup .item_more table tr>td>span.item-name3 {
+            height: 27px;
+            line-height: 15px;
+            display: block;
+            margin: auto auto;
+            padding: 0px 0 13px 0;
+        }
+
+        .event_popup .item_more table tr>td. {
+            background-color: #fffee4;
+        }
+
+        .event_popup .item_more table tr>td. {
+            background-color: #e6ffe4;
+        }
+
+        .item_more_foot {
+            padding-top: 24px;
+            width: calc(100% - 30px);
+            border-top: 1px solid #000;
+            text-align: center;
+            margin: 0 auto 20px auto;
+        }
+
+        .item_more h4 {
+            text-align: center;
+            color: red;
+            letter-spacing: -0.02em;
+            font-weight: 600;
+            font-size: 15px;
+            margin-block-end: 0 !important;
+        }
+
+        .item_more h4 span.point {
+            color: green;
+        }
+
+        .item_more h4 li {
+            padding-bottom: 5px;
+        }
+
+        .bg_b {
+            background-color: #beddff54 !important;
+        }
+    </style>
+
+</head>
+
+<style>
+    .event_popup .item_more table.gif_img td {
+        padding: 13px 13px 18px 13px;
+
+    }
+
+    .item_more table tbody td.gif_img img {
+        position: relative;
+        left: 50%;
+        top: 3px;
+        width: 100%;
+        transform: translateX(-50%);
+        height: auto;
+        background: url(images/gif/03_gif.gif) no-repeat 50%;
+    }
+
+    .item_more table tbody td.gif_img {
+        background: #999;
+        padding: 0px !important;
+    }
+</style>
+
+
+<div class="event_popup" id="item_accessory1">
+    <div class="header">
+        <h1><img src="images/tab3_popup/toxic_trace/toxic_trace.png"><span></span>[독소 잔여물] 교환 보상 목록
+        </h1>
+    </div>
+    <div class="item_more">
+        <table>
+            <thead>
+                <tr colspan="3">
+                    <th width="35%">교환 보상</th>
+                    <th width="35%">교환 재화</th>
+                    <th width="30%">비고</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab3_popup/toxic_trace/toxic_site_jelly_ikon.png" class="item-icon"><br><span class="item-name2">[톡시사이트 젤리]<br>액세서리</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab3_popup/toxic_trace/toxic_trace.png" class="item-icon"><br><span class="item-name2">독소 잔여물<br>50개</span></td>
+                    <td class='' style='text-align: center'><span class="item-name"></span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab3_popup/toxic_trace/event_reinforcement_supply_box3.png" class="item-icon"><br><span class="item-name2">[이벤트] 강화<br>보급상자</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab3_popup/toxic_trace/toxic_trace.png" class="item-icon"><br><span class="item-name2">독소 잔여물<br>1개</span></td>
+                    <td class='' style='text-align: center'><span class="item-name"></span></td>
+                </tr>
+            </tbody>
+        </table>
+        <h4 class="mt30">
+            <li class="mt10 red">※ 게임 내 [상점] → [메달샵] → [이벤트] 탭에서 확인 및 교환하실 수 있습니다.</li>
+        </h4>
+    </div>
+</div>
+
+
+<style>
+    .event_popup .item_more table.gif_img td {
+        padding: 13px 13px 18px 13px;
+
+    }
+
+    .item_more table tbody td.gif_img img {
+        position: relative;
+        left: 50%;
+        top: 3px;
+        width: 100%;
+        transform: translateX(-50%);
+        height: auto;
+        background: url(images/gif/03_gif.gif) no-repeat 50%;
+    }
+
+    .item_more table tbody td.gif_img {
+        background: #999;
+        padding: 0px !important;
+    }
+</style>
+ 
+<div class="event_popup" id="item_accessory1">
+    <div class="header">
+        <h1><img src="images/tab3_popup/parasite_jelly_ikon.png"><span></span>[패러사이트 젤리] &nbsp;&&nbsp; <img src="images/tab3_popup/toxic_trace/toxic_site_jelly_ikon.png">[톡시사이트 젤리] 액세서리
+        </h1>
+    </div>
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+                <tr>
+                    <th colspan="1" th width="300">
+                        <div class='title'>패러사이트 젤리</div>
+                    </th>
+                    <th colspan="1" th width="300">
+                        <div class='title'>톡시사이트 젤리</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class='gif_img' style='text-align: center'><span></span><img src="images/tab3_popup/parasite_jelly_img.png">
+                    </td>
+                    <td class='gif_img' style='text-align: center'><span></span><img src="images/tab3_popup/toxic_site_jelly_img.png">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>
+            <ul>
+                <li style="color:#1a44af;">※ 공식 홈페이지 [액세서리 게시판]을 통해 기술표를 확인하실 수 있습니다.</li>
+            </ul>
+        </h4>
+    </div>
+</div>
+
+
+<div class="event_popup">
+    <div class="header">
+        <h1><img src="images/tab3_popup/toxic_trace/event_reinforcement_supply_box3.png"><span></span>[이벤트] 강화 보급상자
+        </h1>
+    </div>
+
+
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+                <tr>
+                    <th colspan="5" width="600">
+                        <div class='title'>구성품 내용</div>
+                    </th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span></span><span class="item-name">속성 강화 방지 카드</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span></span><span class="item-name">액세서리 옵션 커스텀 카드</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span></span><span class="item-name">+11 속성 공격강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span></span><span class="item-name">+11 속성 내성강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span></span><span class="item-name">+10 속성 공격강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span></span><span class="item-name">+10 속성 내성강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span></span><span class="item-name">최상급 공격강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span></span><span class="item-name">최상급 내성강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>
+            <li>※ 사용 시 구성품 중 1종 <span class="point">확률</span>에 따라 획득합니다.</li>
+        </h4>
+    </div>
+</div>
+
+
+
+<div class="item_more_foot"><span class="button l_d strong"><a href="#clse" onclick="javascript:self.close();" style="width:178px"><img src="images/esc_bt.png" /></a></span>
+</div>
+
+</html>

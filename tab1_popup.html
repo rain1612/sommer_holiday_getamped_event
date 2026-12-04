@@ -1,0 +1,739 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="shortcut icon" href="https://gaweb.juneinter.com/getamped/main/favicon/getamped.ico" type="image/x-icon">
+    <link rel="icon" href="https://gaweb.juneinter.com/getamped/main/favicon/getamped.ico" type="image/x-icon">
+    <title>이벤트 교환 상점 & 교환 보상</title>
+    <style type="text/css">
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-width: 760px;
+            overflow-y: scroll;
+            -ms-overflow-style: none;
+            /* 인터넷 익스플로러 */
+            scrollbar-width: none;
+            /* 파이어폭스 */
+            caret-color: transparent;
+            /* 커서 깜박임 없애기 */
+        }
+
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            display: none;
+            /* 크롬, 사파리, 오페라, 엣지 */
+        }
+
+        /* 스크롤바 제거 */
+        h1,
+        h2,
+        p,
+        td,
+        tr,
+        th,
+        table {
+            margin: 0;
+            padding: 0
+        }
+
+        li {
+            list-style: none;
+        }
+
+        a,
+        img {
+            image-rendering: pixelated;
+            border: none;
+            text-decoration: none;
+        }
+
+        table {
+            border-spacing: 0;
+            border-collapse: collapse
+        }
+
+        .event_popup {
+            position: relative;
+            margin-bottom: 15px;
+            padding: 0 13px;
+            width: 720px;
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            line-height: 20px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .event_popup .header {
+            position: relative;
+            width: 700px;
+            height: auto;
+            padding-left: 20px;
+        }
+
+        .event_popup .header p.period {
+            text-align: center;
+            margin: 0rem 1rem 1.5rem 1rem;
+            font-size: 1.1rem;
+            border-top: solid 1px #e7e7e7;
+            border-bottom: solid 1px #e7e7e7;
+            color: #121212;
+            padding: 0.5rem;
+            background-color: #fafafb;
+        }
+
+        .event_popup .header h1 {
+            position: relative;
+            padding-top: 36px;
+            font-size: 26px;
+            font-weight: 700;
+            color: #333;
+            line-height: 50px;
+            margin-bottom: 10px;
+            text-align: center;
+            letter-spacing: -0.06em;
+        }
+
+        .event_popup .header h1>img {
+            margin-right: 10px;
+            margin-bottom: -7px;
+        }
+
+        .event_popup .item_more {
+            position: relative;
+            margin-bottom: 32px;
+            width: 720px;
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            line-height: 20px;
+            overflow: hidden;
+        }
+
+        .event_popup .item_more table {
+            width: 720px;
+            table-layout: fixed
+        }
+
+        .event_popup .item_more table th {
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            font-size: 14px;
+            color: #6b6f83;
+            line-height: 18px;
+        }
+
+        .event_popup .item_more table td {
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            font-size: 14px;
+            color: #545454;
+            line-height: 16px;
+            background: #fff;
+        }
+
+        .event_popup .item_more table td.bg-y {
+            font-family: 'Noto Sans KR';
+            font-weight: 400;
+            font-size: 14px;
+            color: #545454;
+            line-height: 16px;
+            background: #fdffe0;
+        }
+
+        .event_popup .item_more table th .title {
+            display: inline-block;
+            font-size: 16px;
+        }
+
+        .event_popup .item_more table th {
+            padding: 11px 0;
+            border: 1px solid #969ca6;
+            background: #6e7d9c;
+            font-size: 14px;
+            color: #fff;
+            vertical-align: middle;
+        }
+
+        .event_popup .item_more table th span {
+            font-size: 15px;
+        }
+
+        .event_popup .item_more table td {
+            padding: 13px 9px 18px 9px;
+            border: 1px solid #d6d9df;
+            line-height: 15px;
+            color: #444;
+            font-size: 15px;
+        }
+
+        .event_popup .item_more table img {
+            padding-bottom: 2px;
+        }
+
+        .event_popup .item_more table br {
+            height: 2px;
+        }
+
+        .event_popup .item_more table tr>td>span.item-name {
+            height: 27px;
+            line-height: 24px;
+            display: block;
+            margin: auto auto;
+            padding: 3px 0 3px 0;
+        }
+
+        .event_popup .item_more table tr>td>span.item-name2 {
+            height: 32px;
+            line-height: 17px;
+            display: block;
+            margin: auto auto;
+            padding: 3px 0 3px 0;
+        }
+
+        .event_popup .item_more table tr>td>span.item-name3 {
+            height: 27px;
+            line-height: 15px;
+            display: block;
+            margin: auto auto;
+            padding: 0px 0 13px 0;
+        }
+
+        .event_popup .item_more table tr>td. {
+            background-color: #fffee4;
+        }
+
+        .event_popup .item_more table tr>td. {
+            background-color: #e6ffe4;
+        }
+
+        .item_more_foot {
+            padding-top: 24px;
+            width: calc(100% - 30px);
+            border-top: 1px solid #000;
+            text-align: center;
+            margin: 0 auto 20px auto;
+        }
+
+        .item_more h4 {
+            text-align: center;
+            color: red;
+            letter-spacing: -0.02em;
+            font-weight: 600;
+            font-size: 15px;
+            margin-block-end: 0 !important;
+        }
+
+        .item_more h4 span.point {
+            color: green;
+        }
+
+        .item_more h4 li {
+            padding-bottom: 5px;
+        }
+
+        .bg_b {
+            background-color: #beddff54 !important;
+        }
+    </style>
+
+</head>
+
+<style>
+    .event_popup .item_more table.gif_img td {
+        padding: 13px 13px 18px 13px;
+
+    }
+
+    .item_more table tbody td.gif_img img {
+        position: relative;
+        left: 50%;
+        top: 3px;
+        width: 100%;
+        transform: translateX(-50%);
+        height: auto;
+        background: url(images/gif/03_gif.gif) no-repeat 50%;
+    }
+
+    .item_more table tbody td.gif_img {
+        background: #999;
+        padding: 0px !important;
+    }
+</style>
+
+<div class="event_popup" id="item_accessory1">
+    <div class="header">
+        <h1><img src="images/tab1_popup/classic_lp_list/king_nosa_lp.png">[대왕노사의 클래식 LP],&nbsp;&nbsp;<img src="images/tab1_popup/classic_lp_list/jorondo_lp.png">[조론도의 리미티드 LP]<br>교환 보상 목록
+        </h1>
+    </div>
+    <div class="item_more">
+        <table>
+            <thead>
+                <tr colspan="3">
+                    <th width="35%">교환 보상</th>
+                    <th width="35%">교환 재화</th>
+                    <th width="30%">비고</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/classic_lp_list/retro_camera.png" class="item-icon"><br><span class="item-name2">[레트로 카메라]<br>코디 액세서리</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/classic_lp_list/king_nosa_lp.png" class="item-icon"><br><span class="item-name2">대왕노사의 클래식 LP<br>250개</span></td>
+                    <td class='' style='text-align: center'><span class="item-name"></span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/classic_lp_list/king_nosa_selection_box_ikon.png" class="item-icon"><br><span class="item-name2">대왕노사의<br>셀렉션 보급상자</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/classic_lp_list/king_nosa_lp.png" class="item-icon"><br><span class="item-name2">대왕노사의 클래식 LP<br>5개</span></td>
+                    <td class='' style='text-align: center'><span class="item-name"></span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/classic_lp_list/king_nosa_retro_box_ikon.png" class="item-icon"><br><span class="item-name2">대왕노사의<br>레트로 보급상자</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/classic_lp_list/king_nosa_lp.png" class="item-icon"><br><span class="item-name2">대왕노사의 클래식 LP<br>2개</span></td>
+                    <td class='' style='text-align: center'><span class="item-name"></span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/classic_lp_list/event_royal_acc_box.png" class="item-icon"><br><span class="item-name2">[이벤트] 고급<br>액세서리 상자</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/classic_lp_list/jorondo_lp.png" class="item-icon"><br><span class="item-name2">조론도의 리미티드 LP<br>160개</span></td>
+                    <td class='' style='text-align: center'><span class="item-name">1회 구매 가능</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/classic_lp_list/event_reinforcement_supply_box.png" class="item-icon"><br><span class="item-name2">[이벤트] 강화<br>보급상자</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/classic_lp_list/jorondo_lp.png" class="item-icon"><br><span class="item-name2">조론도의 리미티드 LP<br>2개</span></td>
+                    <td class='' style='text-align: center'><span class="item-name"></span></td>
+                </tr>
+            </tbody>
+        </table>
+        <h4 class="mt30">
+            <li class="mt10 red">※ 게임 내 [상점] → [메달샵] → [이벤트] 탭에서 확인 및 교환하실 수 있습니다.</li>
+        </h4>
+    </div>
+</div>
+<style>
+    /* --- 기술표 전용 스타일 --- */
+        .skill_table_wrap {
+            width: 720px;
+            margin: 0 auto;
+            border-top: 2px solid #000;
+            border-bottom: 2px solid #000;
+        }
+
+        .skill_table_title {
+            text-align: center;
+            font-size: 22px; /* 18px -> 22px 폰트 크기 증가 */
+            font-weight: 700;
+            color: #333;
+            padding: 10px 0 15px 0;
+            border-bottom: 1px solid #000;
+        }    
+
+        .skill_table_title>img {
+    margin-right: 5px;
+    margin-bottom: -7px;
+}
+
+        .skill_table {
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        .skill_table td {
+            vertical-align: top;
+            padding: 25px 30px;
+            font-size: 16px; /* 14px -> 16px 폰트 크기 증가 */
+            line-height: 1.8; /* 가독성을 위해 줄간격 소폭 증가 */
+            color: #444; /* 텍스트 색상을 조금 더 진하게 조정 */
+            word-break: keep-all;
+        }
+
+        /* 액세서리 기본 설명 영역 */
+        .desc-text {
+            margin-bottom: 35px;
+        }
+        
+        .desc-text p {
+            margin: 0 0 8px 0;
+            color: #555;
+        }
+
+        /* 커맨드 텍스트 및 구분선 */
+        .command-title {
+            font-size: 22px; /* 18px -> 22px 폰트 크기 증가 */
+            font-weight: 700;
+            color: #000;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ccc;
+        }
+
+
+        /* 스킬 상세 설명 */
+        .skill-desc p {
+            margin: 0 0 12px 0;
+        }
+        
+        .skill-desc .mp-cost {
+            color: #555;
+            margin-bottom: 18px;
+        }
+
+        .skill-desc .notice {
+          text-align: center;
+    color: red;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    font-size: 15px;
+    margin-block-end: 0 !important;
+}
+    </style>
+</style>
+
+<div class="event_popup">
+    <div class="skill_table_wrap">
+        <div class="skill_table_title">
+           <img src="images/tab1_popup/classic_lp_list/retro_camera.png"><span></span> [레트로 카메라] 코디 액세서리 설명 및 기술 내용
+        </div>
+        
+        <table class="skill_table">
+            <tbody>
+                <tr>
+                    <td>
+                        <!-- 액세서리 기본 설명 -->
+                        <div class="desc-text">
+                            <p>대왕노사의 추억이 담긴 앤티크 카메라.</p>
+                            <p>찰칵 소리와 함께 아련한 추억 속으로 빠져들어 보자.</p>
+                        </div>
+
+
+                        <!-- 기술(커맨드) 설명 -->
+                        <div class="command-title">
+                            B
+                        </div>
+                        <div class="skill-desc">
+                            <p>아련한 추억을 사진첩에 남기는 기술입니다.<br>
+                               쿨타임 및 사용 제한이 없는 기술입니다.</p>
+                            
+                            <p class="mp-cost">MP를 소비하지 않습니다.</p>
+                            
+                            <p class="notice">※ 기술 사용 시 겟앰프드 설치 경로의 스크릿샷 폴더에서 저장된 이미지를 확인 할 수 있습니다.</p>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<div class="event_popup">
+    <div class="header">
+        <h1><img src="images/tab1_popup/classic_lp_list/king_nosa_selection_box_ikon.png"><span></span>대왕노사의 셀렉션 보급상자
+        </h1>
+    </div>
+
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+                <tr>
+                    <th colspan="5" width="600">
+                        <div class='title'>구성품 내용</div>
+                    </th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/1.png" class="item-icon"><br><span class="item-name">빙룡의 건틀릿</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/2.png" class="item-icon"><br><span class="item-name">거합태도 - 뇌</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/3.png" class="item-icon"><br><span class="item-name">폭풍선</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/4.png" class="item-icon"><br><span class="item-name">쉐도우 대거</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/5.png" class="item-icon"><br><span class="item-name">영광의 검</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/6.png" class="item-icon"><br><span class="item-name2">헬 게이트<br>실드</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/7.png" class="item-icon"><br><span class="item-name2">오오덴타<br>- 열풍</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/8.png" class="item-icon"><br><span class="item-name2">드래고뉴트<br>쉐도우</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/9.png" class="item-icon"><br><span class="item-name">토넬 베르쥬</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/10.png" class="item-icon"><br><span class="item-name">쉐도우 토치</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/11.png" class="item-icon"><br><span class="item-name">블랙 본 텐타클</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/12.png" class="item-icon"><br><span class="item-name2">블랙<br>본 사이드</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/13.png" class="item-icon"><br><span class="item-name">황혼의 깃털</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/14.png" class="item-icon"><br><span class="item-name2">타락한<br>거인의 도끼</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/15.png" class="item-icon"><br><span class="item-name">듀란달 샤이닝</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/16.png" class="item-icon"><br><span class="item-name2">카오스<br>플레임 서번트</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/17.png" class="item-icon"><br><span class="item-name">쇼크 슬래스터</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/18.png" class="item-icon"><br><span class="item-name">쉐도우 디스크</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/19.png" class="item-icon"><br><span class="item-name2">그레이트<br>베헤모스의 해머</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/20.png" class="item-icon"><br><span class="item-name">흑호맹선곤</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/21.png" class="item-icon"><br><span class="item-name2">다크<br>스톤 서번트</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/22.png" class="item-icon"><br><span class="item-name">쉐도우 쯔바이</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/23.png" class="item-icon"><br><span class="item-name">실프 토치</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/24.png" class="item-icon"><br><span class="item-name">한귀협도</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/25.png" class="item-icon"><br><span class="item-name2">사타닉<br>사이클론</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/26.png" class="item-icon"><br><span class="item-name2">45구경<br>플래티넘 매그넘</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/27.png" class="item-icon"><br><span class="item-name">사이코 시커</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/28.png" class="item-icon"><br><span class="item-name2">레전드<br>그리핀 보우</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/29.png" class="item-icon"><br><span class="item-name2">골드<br>블러드 엣지</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/30.png" class="item-icon"><br><span class="item-name">블리자드 캣</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span class="item-name">+10 속성 공격강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span class="item-name">+10 속성 내성강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span class="item-name">최상급 공격강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span class="item-name">최상급 내성강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>※ 사용 시 구성품 중 1종 <span class="point">확률</span>에 따라 획득합니다.
+    </div>
+</div>
+
+
+<div class="event_popup">
+    <div class="header">
+        <h1><img src="images/tab1_popup/classic_lp_list/king_nosa_retro_box_ikon.png"><span></span>대왕노사의 레트로 보급상자
+        </h1>
+    </div>
+
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+                <tr>
+                    <th colspan="5" width="600">
+                        <div class='title'>구성품 내용</div>
+                    </th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/1.png" class="item-icon"><br><span class="item-name2">NEW 무기<br>전송 장치</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/2.png" class="item-icon"><br><span class="item-name2">냐소왕<br>변신 벨트</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/3.png" class="item-icon"><br><span class="item-name2">타이런트<br>쿼드블릿</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/4.png" class="item-icon"><br><span class="item-name2">잃어버린<br>고스트 인형</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/5.png" class="item-icon"><br><span class="item-name">어트리뷰트 큐</span></td>
+                        </tr>
+                        <tr>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/6.png" class="item-icon"><br><span class="item-name2">해바라기의<br>인형</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/7.png" class="item-icon"><br><span class="item-name2">도우지키리<br>- 신타</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/8.png" class="item-icon"><br><span class="item-name2">미카즈키<br>- 신타</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/9.png" class="item-icon"><br><span class="item-name2">엽기 하얀<br>햄스터 슈트</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/10.png" class="item-icon"><br><span class="item-name">눈꽃 인형</span></td>
+                            </tr>
+                        <tr>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/11.png" class="item-icon"><br><span class="item-name">빙산의 검</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/12.png" class="item-icon"><br><span class="item-name2">딜리셔스<br>스매셔</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/13.png" class="item-icon"><br><span class="item-name">에너미 캐처</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/14.png" class="item-icon"><br><span class="item-name">황금 바나나통</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/15.png" class="item-icon"><br><span class="item-name">시야의 가면</span></td>
+                            </tr>
+                        <tr>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/16.png" class="item-icon"><br><span class="item-name">팔야의 가면</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/17.png" class="item-icon"><br><span class="item-name2">달나라<br>달토끼 인형</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/18.png" class="item-icon"><br><span class="item-name">골드 배럴</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/19.png" class="item-icon"><br><span class="item-name">다크 토마호크</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/20.png" class="item-icon"><br><span class="item-name">에보나이트 암</span></td>
+                            </tr>
+                        <tr>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/21.png" class="item-icon"><br><span class="item-name">오징어 왕관</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/22.png" class="item-icon"><br><span class="item-name2">파괴의<br>소울 사이드</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/23.png" class="item-icon"><br><span class="item-name">아크 블레이드</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/24.png" class="item-icon"><br><span class="item-name2">인페르노<br>블레이드</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/25.png" class="item-icon"><br><span class="item-name">황금의 부채</span></td>
+                            </tr>
+                        <tr>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/26.png" class="item-icon"><br><span class="item-name">전설의 차크람</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/27.png" class="item-icon"><br><span class="item-name2">물약 가방<br>-500</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/28.png" class="item-icon"><br><span class="item-name2">와이어<br>건틀릿 골드</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/29.png" class="item-icon"><br><span class="item-name">밥 인형(퍼플)</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/30.png" class="item-icon"><br><span class="item-name">백은의 현무</span></td>
+                            </tr>
+                        <tr>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/31.png" class="item-icon"><br><span class="item-name">백은의 백호</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/32.png" class="item-icon"><br><span class="item-name">백은의 주작</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/33.png" class="item-icon"><br><span class="item-name">백은의 청룡</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/34.png" class="item-icon"><br><span class="item-name">퀸 슬라임</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/35.png" class="item-icon"><br><span class="item-name">밥 인형(그린)</span></td>
+                            </tr>
+                        <tr>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/36.png" class="item-icon"><br><span class="item-name2">썸머<br>스트라이프</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/37.png" class="item-icon"><br><span class="item-name">밥 인형(블루)</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/38.png" class="item-icon"><br><span class="item-name2">드래곤<br>마스터(다크)</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/39.png" class="item-icon"><br><span class="item-name">둥실둥실 튜브</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/40.png" class="item-icon"><br><span class="item-name">화염의 정령수</span></td>
+                            </tr>
+                        <tr>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/41.png" class="item-icon"><br><span class="item-name2">두근두근<br>보급상자</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/42.png" class="item-icon"><br><span class="item-name">훈민정음</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/43.png" class="item-icon"><br><span class="item-name2">산타구두<br>(블루)</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/44.png" class="item-icon"><br><span class="item-name2">산타구두<br>(레드)</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/45.png" class="item-icon"><br><span class="item-name2">세이비어<br>글래스</span></td>
+                            </tr>
+                        <tr>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/46.png" class="item-icon"><br><span class="item-name2">드래곤 마스터<br>(레드)</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/47.png" class="item-icon"><br><span class="item-name">화성인 인형</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/48.png" class="item-icon"><br><span class="item-name">어설트 마론</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/49.png" class="item-icon"><br><span class="item-name">크리스마스 백</span></td>
+                            <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_retro_box/50.png" class="item-icon"><br><span class="item-name2">초콜릿<br>과자 상자</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span class="item-name">+10 속성 공격강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span class="item-name">+10 속성 내성강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span class="item-name">최상급 공격강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span class="item-name">최상급 내성강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>※ 사용 시 구성품 중 1종 <span class="point">확률</span>에 따라 획득합니다.</h4>
+        <h4>※ 구성품에 포함된 액세서리는 봉인된 상태로 등장할 수 있습니다.</h4>
+    </div>
+</div>
+
+
+
+<div class="event_popup">
+    <div class="header">
+        <h1><img src="images/tab1_popup/classic_lp_list/event_royal_acc_box.png"><span></span>[이벤트] 고급 액세서리 상자
+        </h1>
+    </div>
+
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+                <tr>
+                    <th colspan="5" width="600">
+                        <div class='title'>구성품 내용</div>
+                    </th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/1.png" class="item-icon"><br><span class="item-name">빙룡의 건틀릿</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/2.png" class="item-icon"><br><span class="item-name">거합태도 - 뇌</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/3.png" class="item-icon"><br><span class="item-name">폭풍선</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/4.png" class="item-icon"><br><span class="item-name">쉐도우 대거</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/5.png" class="item-icon"><br><span class="item-name">영광의 검</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/6.png" class="item-icon"><br><span class="item-name2">헬 게이트<br>실드</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/7.png" class="item-icon"><br><span class="item-name2">오오덴타<br>- 열풍</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/8.png" class="item-icon"><br><span class="item-name2">드래고뉴트<br>쉐도우</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/9.png" class="item-icon"><br><span class="item-name">토넬 베르쥬</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/10.png" class="item-icon"><br><span class="item-name">쉐도우 토치</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/11.png" class="item-icon"><br><span class="item-name">블랙 본 텐타클</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/12.png" class="item-icon"><br><span class="item-name2">블랙<br>본 사이드</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/13.png" class="item-icon"><br><span class="item-name">황혼의 깃털</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/14.png" class="item-icon"><br><span class="item-name2">타락한<br>거인의 도끼</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/15.png" class="item-icon"><br><span class="item-name">듀란달 샤이닝</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/16.png" class="item-icon"><br><span class="item-name2">카오스<br>플레임 서번트</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/17.png" class="item-icon"><br><span class="item-name">쇼크 슬래스터</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/18.png" class="item-icon"><br><span class="item-name">쉐도우 디스크</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/19.png" class="item-icon"><br><span class="item-name2">그레이트<br>베헤모스의 해머</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/20.png" class="item-icon"><br><span class="item-name">흑호맹선곤</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/21.png" class="item-icon"><br><span class="item-name2">다크<br>스톤 서번트</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/22.png" class="item-icon"><br><span class="item-name">쉐도우 쯔바이</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/23.png" class="item-icon"><br><span class="item-name">실프 토치</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/24.png" class="item-icon"><br><span class="item-name">한귀협도</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/25.png" class="item-icon"><br><span class="item-name2">사타닉<br>사이클론</span></td>
+                </tr>
+                <tr>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/26.png" class="item-icon"><br><span class="item-name2">45구경<br>플래티넘 매그넘</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/27.png" class="item-icon"><br><span class="item-name">사이코 시커</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/28.png" class="item-icon"><br><span class="item-name2">레전드<br>그리핀 보우</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/29.png" class="item-icon"><br><span class="item-name2">골드<br>블러드 엣지</span></td>
+                    <td class='' style='text-align: center'><span></span><img src="images/tab1_popup/king_nosa_selection_box/30.png" class="item-icon"><br><span class="item-name">블리자드 캣</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span class="item-name">+11 속성 공격강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>※ 사용 시 구성품 중 1종 <span class="point">선택</span>하여 획득합니다.
+        </h4>
+    </div>
+</div>
+
+
+<div class="event_popup">
+    <div class="header">
+        <h1><img src="images/tab1_popup/classic_lp_list/event_reinforcement_supply_box.png"><span></span>[이벤트] 강화 보급상자
+        </h1>
+    </div>
+
+
+    <div class="item_more">
+        <table cellpadding="0" cellspacing="0" border="0">
+            <thead>
+                <tr>
+                    <th colspan="5" width="600">
+                        <div class='title'>구성품 내용</div>
+                    </th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span class="item-name">속성 강화 방지 카드</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span class="item-name">액세서리 옵션 커스텀 카드</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span class="item-name">+11 속성 공격강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span class="item-name">+11 속성 내성강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span class="item-name">+10 속성 공격강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span class="item-name">+10 속성 내성강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span class="item-name">최상급 공격강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+                <tr>
+                    <td colspan="5" class='' style='text-align: center'><span class="item-name">최상급 내성강화 소재 6종 (베기, 화염, 냉기, 전기, 빛, 어둠)</span></td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>
+            <li>※ 사용 시 구성품 중 1종 <span class="point">확률</span>에 따라 획득합니다.</li>
+        </h4>
+    </div>
+</div>
+
+
+<div class="item_more_foot"><span class="button l_d strong"><a href="#clse" onclick="javascript:self.close();" style="width:178px"><img src="images/esc_bt.png" /></a></span>
+</div>
+
+</html>
